@@ -2,6 +2,8 @@
 
 **Where imagination meets engineering.**
 
+[Otwórz Brand Hub](https://vcancrosa-brand-hub.vulpescancrosa.workers.dev/) — wdrożenie Cloudflare Workers Static Assets. Obecnie aktualizowane ręcznie; push do repozytorium sam nie wdraża strony.
+
 Samodzielny generator materiałów marki V_CANCROSA. Używa zatwierdzonego
 sygnetu i palety miedziano-grafitowo-kremowej.
 
