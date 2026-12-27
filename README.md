@@ -10,7 +10,20 @@ sygnetu i palety miedziano-grafitowo-kremowej.
 ## Uruchomienie
 
 Otwórz `index.html` w nowoczesnej przeglądarce. Nie potrzeba instalacji,
-serwera, kluczy API ani zależności. Można hostować plik statycznie.
+serwera, kluczy API ani zależności. Przy hostowaniu statycznym wgraj `index.html`
+razem z katalogiem `assets/` (animacja logo).
+
+## v0.2.0
+
+- Zmiany zapisują się same; przełączenie formatu nie kasuje już tekstu ani tła.
+- Długie tytuły łamią się na wiersze zamiast kurczyć do nieczytelnego rozmiaru.
+- Eksport JPG, rozmiar pliku po eksporcie i ostrzeżenie o limicie (baner YouTube
+  6 MB, grafika GitHub 1 MB).
+- Obraz tła: przeciąganie na podgląd, kadrowanie, powiększenie, obrót z EXIF.
+- Eksport i import ustawień wszystkich formatów (JSON).
+- Animacja logo (MP4, wygenerowana w Gemini, oznaczona AI-Generated).
+- Miedziany znak wodny, zgodne kolory przy przezroczystym tle, okrągły kadr avatara.
+- Na telefonie podgląd zostaje na ekranie podczas edycji.
 
 ## v0.1.0
 
@@ -32,7 +45,7 @@ zgodnie z rzeczywistym sposobem powstania materiału.
 
 - [ ] Testy przeglądarkowe, mobile i eksporty z własnymi obrazami.
 - [ ] Biblioteka ikon, dodatkowe warianty miniatur i banerów.
-- [ ] Import / eksport presetów JSON.
+- [x] Import / eksport presetów JSON.
 - [ ] Generator README, changelogów i ekranów startowych Foundry VTT.
 
 Logo i identyfikacja są zasobami marki V_CANCROSA. Nie nadano ogólnej licencji
