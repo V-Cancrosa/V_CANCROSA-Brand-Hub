@@ -3,10 +3,11 @@
   "version": "0.2.1",
   "private": true,
   "scripts": {
-    "build": "node -e \"const fs=require('node:fs'); fs.rmSync('dist',{recursive:true,force:true}); fs.mkdirSync('dist'); fs.copyFileSync('index.html','dist/index.html');\" ",
+    "build": "node --input-type=commonjs -e \"const fs=require('node:fs'); fs.rmSync('dist',{recursive:true,force:true}); fs.mkdirSync('dist'); fs.copyFileSync('index.html','dist/index.html');\"",
     "deploy": "cf deploy ./dist"
   },
   "devDependencies": {
     "cf": "1.0.0-beta.29"
-  }
+  },
+  "type": "module"
 }
