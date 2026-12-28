@@ -1,0 +1,6 @@
+const $=s=>document.querySelector(s),node=(tag,text,klass)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(klass)n.className=klass;return n},fmt=n=>(n/100).toFixed(2);
+const status=(s)=>{$('#status').textContent=s};
+const action=(text,fn,klass='secondary')=>{const b=node('button',text,klass);b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){status(e.message)}finally{b.disabled=false}};return b};
+async function api(url,body,token){const h={};if(body!==undefined)h['Content-Type']='application/json';if(token)h.Authorization='Bearer '+token;const r=await fetch(url,{headers:h,method:body===undefined?'GET':'POST',body:body===undefined?undefined:JSON.stringify(body)});if(!r.headers.get('content-type')?.includes('application/json'))throw Error('Sesja wygasła lub brak dostępu.');const d=await r.json();if(!r.ok)throw Error(d.error||'Błąd');return d;}
+function events(el,items){el.replaceChildren();for(const e of items)el.append(node('div',e.created+' · '+e.actor+' · '+e.kind+'\n'+e.body,'entry'))}
+function planView(el,plan,currency){el.replaceChildren();if(!plan){el.append(node('p','Brak planu płatności.'));return}for(const i of JSON.parse(plan.json))el.append(node('div',i.name+' · '+fmt(i.amount)+' '+currency,'entry'));el.append(node('p',plan.approved?'Zatwierdzony':'Oczekuje na zatwierdzenie'))}

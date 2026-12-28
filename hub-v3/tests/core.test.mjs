@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {cents,reserve,month,planValid} from '../src/core.mjs';
+import {owner} from '../src/auth.mjs';
+test('PLN estimate, rounding and fixed cost',()=>{assert.equal(reserve(cents('100'),4000000,'estimate'),48000);assert.equal(reserve(1,1000001,'estimate'),2);assert.equal(reserve(10000,1000000,'fixed'),10000);assert.throws(()=>cents('0.001'));});
+test('Warsaw month boundary',()=>assert.equal(month(new Date('2026-12-31T23:15:00Z')),'2027-01'));
+test('stage cap and uniqueness',()=>{const o={kind:'estimate',amount:10000};assert.equal(planValid([{name:'Upfront',amount:'20'},{name:'Finish',amount:'100'}],o).length,2);assert.throws(()=>planValid([{name:'Finish',amount:'120.01'}],o));assert.throws(()=>planValid([{name:'Finish',amount:'10'},{name:'Finish',amount:'10'}],o));assert.throws(()=>planValid([{name:'Finish',amount:'99'}],{kind:'fixed',amount:10000}));});
+test('no unsigned owner access',async()=>assert.equal(await owner(new Request('https://example.com',{headers:{'Cf-Access-Authenticated-User-Email':'test@example.com'}}),{ACCESS_ISSUER:'https://test.cloudflareaccess.com',ACCESS_AUD:'a',OWNER_EMAILS:'test@example.com'}),false));
+test('database triggers and atomic budget reservation',()=>{const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('../migrations/0001.sql',import.meta.url),'utf8'));db.exec("INSERT INTO budget VALUES('2026-12',10000,1)");const offer=db.prepare("INSERT INTO offers(id,token_hash,nick,email,portfolio,fursona,idea,currency,amount,kind,rate,max_pln,month) VALUES(?,?,'a','a@b.c','https://example.com','Vince','idea','PLN',6000,'fixed',1000000,6000,'2026-12')");offer.run('1','1');offer.run('2','2');const accept=db.prepare("UPDATE offers SET status='accepted' WHERE id=? AND status='pending' AND max_pln+COALESCE((SELECT SUM(max_pln) FROM offers WHERE month='2026-12' AND status IN('accepted','completed')),0)<=(SELECT cap FROM budget WHERE month='2026-12')");assert.equal(accept.run('1').changes,1);assert.equal(accept.run('2').changes,0);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM events').get().n,3);});

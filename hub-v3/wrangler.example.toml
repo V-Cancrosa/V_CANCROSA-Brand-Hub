@@ -1,0 +1,10 @@
+name = "vcancrosa-brand-hub-v3-staging"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-27"
+workers_dev = false
+preview_urls = false
+[[d1_databases]]
+binding = "DB"
+database_name = "vcancrosa-hub-v3-staging"
+database_id = "REPLACE_WITH_DEDICATED_D1_ID"
+migrations_dir = "migrations"

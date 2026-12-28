@@ -1,0 +1,4 @@
+node_modules/
+src/generated.mjs
+.wrangler/
+.dev.vars*
