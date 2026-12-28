@@ -2,7 +2,7 @@
 
 **Where imagination meets engineering.**
 
-[Otwórz Brand Hub](https://vcancrosa-brand-hub.vulpescancrosa.workers.dev/) — wdrożenie Cloudflare Workers Static Assets. Obecnie aktualizowane ręcznie; push do repozytorium sam nie wdraża strony.
+[Otwórz Brand Hub](https://vcancrosa-brand-hub.vulpescancrosa.workers.dev/) — wdrożenie Cloudflare Workers Static Assets. Konfiguracja CI jest przygotowana; automatyczne wdrożenia wymagają jeszcze aktywacji Workers Builds.
 
 Samodzielny generator materiałów marki V_CANCROSA. Używa zatwierdzonego
 sygnetu i palety miedziano-grafitowo-kremowej.
@@ -27,6 +27,33 @@ Nie publikujemy automatycznie wygenerowanych grafik ani nie przesyłamy
 lokalnych obrazów. Rozmiary Discord i GitHub są propozycjami projektowymi;
 sprawdź docelowe kadrowanie przed publikacją. Oznaczenia AI należy wybierać
 zgodnie z rzeczywistym sposobem powstania materiału.
+
+## Automatyczne wdrożenia (Workers Builds)
+
+Repozytorium jest przygotowane do publikowania wyłącznie statycznego `dist/index.html`
+na istniejącym Workerze `vcancrosa-brand-hub`. Nie zmienia domeny ani innych usług.
+
+1. W Cloudflare otwórz istniejącego Workera → Settings → Builds → Connect.
+2. Autoryzuj Cloudflare GitHub App dla repozytorium `V-Cancrosa/V_CANCROSA-Brand-Hub`.
+3. Ustaw parametry:
+
+| Ustawienie | Wartość |
+| --- | --- |
+| Production branch | `main` |
+| Root directory | `/` |
+| Build command | `npm run build` |
+| Deploy command | `npm run deploy` |
+| Preview branches | Wyłączone na początek |
+| API token | Create new token, dedykowany Brand Hub |
+
+Workers Builds instaluje zależności npm i uruchamia powyższe komendy. W repozytorium
+nie przechowujemy tokenów. Nie używamy tokenów innych projektów.
+
+Build testowany lokalnie: generuje jedynie `dist/index.html`, identyczny ze źródłem.
+Wdrożenie CI wymaga potwierdzenia po autoryzacji GitHuba i utworzeniu tokenu.
+
+Dokumentacja: [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
+oraz [Cloudflare CLI](https://developers.cloudflare.com/cf/projects/).
 
 ## Rozwój
 
