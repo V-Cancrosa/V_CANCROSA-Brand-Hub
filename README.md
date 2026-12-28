@@ -2,7 +2,7 @@
 
 **Where imagination meets engineering.**
 
-[Otwórz Brand Hub](https://vcancrosa-brand-hub.vulpescancrosa.workers.dev/) — wdrożenie Cloudflare Workers Static Assets. Konfiguracja CI jest przygotowana; automatyczne wdrożenia wymagają jeszcze aktywacji Workers Builds.
+[Otwórz Brand Hub](https://vcancrosa-brand-hub.vulpescancrosa.workers.dev/) — wdrożenie Cloudflare Workers Static Assets. Workers Builds jest połączony z GitHubem; push do `main` automatycznie uruchamia build i wdrożenie.
 
 Samodzielny generator materiałów marki V_CANCROSA. Używa zatwierdzonego
 sygnetu i palety miedziano-grafitowo-kremowej.
@@ -43,14 +43,14 @@ na istniejącym Workerze `vcancrosa-brand-hub`. Nie zmienia domeny ani innych us
 | Root directory | `/` |
 | Build command | `npm run build` |
 | Deploy command | `npm run deploy` |
-| Preview branches | Wyłączone na początek |
+| Preview branches | Włączone; `npm run build` → `npx cf previews deploy ./dist` |
 | API token | Create new token, dedykowany Brand Hub |
 
 Workers Builds instaluje zależności npm i uruchamia powyższe komendy. W repozytorium
 nie przechowujemy tokenów. Nie używamy tokenów innych projektów.
 
 Build testowany lokalnie: generuje jedynie `dist/index.html`, identyczny ze źródłem.
-Wdrożenie CI wymaga potwierdzenia po autoryzacji GitHuba i utworzeniu tokenu.
+Autoryzacja GitHuba i dedykowany token Workers Builds są aktywne. Pierwsze automatyczne wdrożenie jest w trakcie weryfikacji.
 
 Dokumentacja: [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
 oraz [Cloudflare CLI](https://developers.cloudflare.com/cf/projects/).
